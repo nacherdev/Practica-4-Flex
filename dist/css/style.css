@@ -1,0 +1,39 @@
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+.contenedor {
+  margin: 0 auto;
+}
+
+main {
+  max-width: 1200px;
+}
+
+header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding: 1rem;
+}
+header .carrito {
+  position: relative;
+}
+header .carrito i {
+  padding: 1rem;
+}
+header .carrito .carInterior {
+  display: none;
+}
+header:hover .carInterior {
+  display: block;
+  position: absolute;
+  top: 100%;
+  right: 0;
+}

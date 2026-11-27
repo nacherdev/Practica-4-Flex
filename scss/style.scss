@@ -1,0 +1,42 @@
+@import "variables";
+@import "mixins";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.contenedor {
+    margin: 0 auto;
+}
+
+main {
+    max-width: 1200px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    
+    .carrito {
+        position: relative;
+
+        i {
+            padding: 1rem;
+        }
+
+        .carInterior {
+            display: none;
+        }
+    }
+    &:hover .carInterior {
+        display: block;
+        position: absolute;
+        top: 100%;
+        right: 0;
+
+    }
+}
