@@ -5,38 +5,291 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    text-decoration: none;
 }
 
+li {
+    list-style: none;
+}
+
+body {
+    font-family: $fuente;
+    color: $texto;
+}
 
 .contenedor {
+    max-width: $ancho-max;
     margin: 0 auto;
-}
-
-main {
-    max-width: 1200px;
+    padding-left: 1rem;
+    padding-right: 1rem;
 }
 
 header {
     display: flex;
     justify-content: space-between;
-    padding: 1rem;
-    
+    align-items: center;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+
     .carrito {
         position: relative;
-
         i {
-            padding: 1rem;
+            padding: 1rem 0 1rem 1rem;
+            font-size: 1.8rem;
+            color: $gris-icono;
+            cursor: pointer;
         }
 
         .carInterior {
             display: none;
+            flex-direction: column;
+            flex-basis: 50%;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            z-index: 10;
+            padding: 0.8rem;
+            background-color: white;
+
+            ul {
+                display: flex;
+                gap: 1rem;
+                margin-bottom: 0.8rem;
+            }
+
+            li {
+                display: flex;
+                flex-direction: column;
+                text-align: center;
+                font-size: 0.9rem;
+                white-space: nowrap;
+
+                p {
+                    display: flex;
+                    flex-grow: 1;
+                    align-items: center; 
+                }
+            }
+
+            h2 {
+                font-size: 0.9rem;
+                margin-bottom: 0.2rem;
+            }
+
+            img {
+                width: 250px;
+            }
+        }
+
+        .vaciar {
+            @include boton($morado);
+
+            &:hover {
+                background-color: $morado-oscuro;
+            }
+        }
+
+        &:hover {
+            .carInterior {
+                display: flex;
+            }
         }
     }
-    &:hover .carInterior {
-        display: block;
-        position: absolute;
-        top: 100%;
-        right: 0;
+}
 
+.course_hero {
+    @include flex-centrado;
+    height: $alto-hero;
+    background-image: url(../../img/hero.jpg);
+    background-size: cover;
+    background-position: center;
+
+    .principal {
+        flex-grow: 1;
+        display: flex;
+        flex-wrap: wrap;
+        color: white;
+
+        h1 {
+            flex-basis: 100%;
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        p {
+            flex-basis: 100%;
+            margin-bottom: 1rem;
+        }
+    }
+
+    .buscador {
+        display: flex;
+        flex-basis: 100%;
+
+        input {
+            flex-grow: 1;
+            padding: 0.7rem;
+            border: none;
+            font-size: 1rem;
+        }
+
+        button {
+            flex-basis: 10%;
+            border: none;
+            background: $gris url(../../img/lupa.png) no-repeat center;
+            background-size: 24px;
+            cursor: pointer;
+
+            &:hover {
+                background-color: $gris-oscuro;
+            }
+        }
+
+        @include dispositivo($tablet) {
+            flex-basis: $ancho-buscador;
+        }
+    }
+}
+
+.info {
+    padding: 1.5rem 0;
+    background: linear-gradient(to right, $morado, $rojo);
+
+    .granIcon {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        li {
+            display: flex;
+            align-items: center;
+            color: white;
+
+            img {
+                width: 40px;
+            }
+
+            p {
+                flex-grow: 1;
+                text-align: center;
+            }
+        }
+
+        @include dispositivo($escritorio) {
+            flex-direction: row;
+
+            li {
+                flex-grow: 1;
+            }
+        }
+    }
+}
+
+.h1Articulo {
+    margin: 2rem 0 1.5rem;
+    text-align: center;
+    font-size: 2rem;
+    color: $negro;
+}
+
+.cursos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $margen;
+    margin-bottom: 2rem;
+
+    .curso {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 100%;
+        min-width: 0;
+        border: 1px solid $gris;
+
+        .imagenArt {
+            display: block;
+            width: 100%;
+        }
+
+        h2 {
+            margin: 1rem 1rem 0.8rem;
+            font-size: 1.1rem;
+            color: $negro;
+            overflow-wrap: anywhere;
+        }
+
+        > p {
+            margin: 0 1rem 0.8rem;
+        }
+
+        .estrella {
+            align-self: flex-start;
+            margin: 0 1rem 0.8rem;
+        }
+
+        div {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin: 0 1rem 1rem;
+
+            p:last-child {
+                font-size: 1.3rem;
+                font-weight: bold;
+                color: $negro;
+                text-decoration: line-through;
+            }
+        }
+
+        .btnArt {
+            @include boton($azul);
+            margin: auto 1rem 1rem;
+
+            &:hover {
+                background-color: $azul-oscuro;
+            }
+        }
+
+        @include dispositivo($movil) {
+            flex-basis: calc((100% - 1rem) / 2);
+        }
+
+        @include dispositivo($tablet) {
+            flex-basis: calc((100% - 2rem) / 3);
+        }
+
+        @include dispositivo($escritorio) {
+            flex-basis: calc((100% - 3rem) / 4);
+        }
+    }
+}
+
+footer {
+    padding: 2rem 0;
+    background-color: $negro;
+    color: white;
+
+    .fArt {
+        display: flex;
+        flex-wrap: wrap;
+
+        section {
+            flex-basis: 100%;
+            margin-bottom: 1rem;
+
+            @include dispositivo($escritorio) {
+                flex-basis: 50%;
+                margin-bottom: 0;
+            }
+        }
+
+        p {
+            margin-bottom: 0.3rem;
+            cursor: pointer;
+
+            &:hover {
+                color: $azul;
+            }
+        }
     }
 }

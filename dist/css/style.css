@@ -1,39 +1,275 @@
 * {
   margin: 0;
   padding: 0;
-  -webkit-box-sizing: border-box;
-          box-sizing: border-box;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+li {
+  list-style: none;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333333;
 }
 
 .contenedor {
-  margin: 0 auto;
-}
-
-main {
   max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
 header {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-pack: justify;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
-  padding: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
 }
 header .carrito {
   position: relative;
 }
 header .carrito i {
-  padding: 1rem;
+  padding: 1rem 0 1rem 1rem;
+  font-size: 1.8rem;
+  color: #666666;
+  cursor: pointer;
 }
 header .carrito .carInterior {
   display: none;
-}
-header:hover .carInterior {
-  display: block;
+  flex-direction: column;
+  flex-basis: 50%;
   position: absolute;
   top: 100%;
   right: 0;
+  z-index: 10;
+  padding: 0.8rem;
+  background-color: white;
+}
+header .carrito .carInterior ul {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+header .carrito .carInterior li {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+header .carrito .carInterior li p {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+}
+header .carrito .carInterior h2 {
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+}
+header .carrito .carInterior img {
+  width: 250px;
+}
+header .carrito .vaciar {
+  padding: 0.6rem;
+  border: none;
+  background-color: #752651;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+}
+header .carrito .vaciar:hover {
+  background-color: #4f1936;
+}
+header .carrito:hover .carInterior {
+  display: flex;
+}
+
+.course_hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  background-image: url(../../img/hero.jpg);
+  background-size: cover;
+  background-position: center;
+}
+.course_hero .principal {
+  flex-grow: 1;
+  display: flex;
+  flex-wrap: wrap;
+  color: white;
+}
+.course_hero .principal h1 {
+  flex-basis: 100%;
+  font-size: 2.5rem;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+.course_hero .principal p {
+  flex-basis: 100%;
+  margin-bottom: 1rem;
+}
+.course_hero .buscador {
+  display: flex;
+  flex-basis: 100%;
+}
+.course_hero .buscador input {
+  flex-grow: 1;
+  padding: 0.7rem;
+  border: none;
+  font-size: 1rem;
+}
+.course_hero .buscador button {
+  flex-basis: 10%;
+  border: none;
+  background: #e1e1e1 url(../../img/lupa.png) no-repeat center;
+  background-size: 24px;
+  cursor: pointer;
+}
+.course_hero .buscador button:hover {
+  background-color: #bbbbbb;
+}
+@media (min-width: 480px) {
+  .course_hero .buscador {
+    flex-basis: 400px;
+  }
+}
+
+.info {
+  padding: 1.5rem 0;
+  background: linear-gradient(to right, #752651, #e1474b);
+}
+.info .granIcon {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.info .granIcon li {
+  display: flex;
+  align-items: center;
+  color: white;
+}
+.info .granIcon li img {
+  width: 40px;
+}
+.info .granIcon li p {
+  flex-grow: 1;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .info .granIcon {
+    flex-direction: row;
+  }
+  .info .granIcon li {
+    flex-grow: 1;
+  }
+}
+
+.h1Articulo {
+  margin: 2rem 0 1.5rem;
+  text-align: center;
+  font-size: 2rem;
+  color: #111111;
+}
+
+.cursos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.cursos .curso {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 100%;
+  min-width: 0;
+  border: 1px solid #e1e1e1;
+}
+.cursos .curso .imagenArt {
+  display: block;
+  width: 100%;
+}
+.cursos .curso h2 {
+  margin: 1rem 1rem 0.8rem;
+  font-size: 1.1rem;
+  color: #111111;
+  overflow-wrap: anywhere;
+}
+.cursos .curso > p {
+  margin: 0 1rem 0.8rem;
+}
+.cursos .curso .estrella {
+  align-self: flex-start;
+  margin: 0 1rem 0.8rem;
+}
+.cursos .curso div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 0 1rem 1rem;
+}
+.cursos .curso div p:last-child {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #111111;
+  text-decoration: line-through;
+}
+.cursos .curso .btnArt {
+  padding: 0.6rem;
+  border: none;
+  background-color: #33c3f0;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: auto 1rem 1rem;
+}
+.cursos .curso .btnArt:hover {
+  background-color: #1a9fd0;
+}
+@media (min-width: 280px) {
+  .cursos .curso {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+}
+@media (min-width: 480px) {
+  .cursos .curso {
+    flex-basis: calc((100% - 2rem) / 3);
+  }
+}
+@media (min-width: 768px) {
+  .cursos .curso {
+    flex-basis: calc((100% - 3rem) / 4);
+  }
+}
+
+footer {
+  padding: 2rem 0;
+  background-color: #111111;
+  color: white;
+}
+footer .fArt {
+  display: flex;
+  flex-wrap: wrap;
+}
+footer .fArt section {
+  flex-basis: 100%;
+  margin-bottom: 1rem;
+}
+@media (min-width: 768px) {
+  footer .fArt section {
+    flex-basis: 50%;
+    margin-bottom: 0;
+  }
+}
+footer .fArt p {
+  margin-bottom: 0.3rem;
+  cursor: pointer;
+}
+footer .fArt p:hover {
+  color: #33c3f0;
 }

@@ -1,0 +1,21 @@
+@mixin dispositivo($ancho) {
+    @media (min-width: $ancho) {
+        @content;
+    }
+}
+
+@mixin flex-centrado {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin boton($fondo) {
+    padding: 0.6rem;
+    border: none;
+    background-color: $fondo;
+    color: white;
+    font-family: $fuente;
+    font-size: 1rem;
+    cursor: pointer;
+}
